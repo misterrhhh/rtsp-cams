@@ -1,0 +1,26 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1
+    container_name: rstp-cams-mediamtx
+    restart: unless-stopped
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+      - "8890:8890/udp"
+      - "8189:8189/udp"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    environment:
+      MTX_RTSPTRANSPORTS: tcp
+      MTX_WEBRTCADDITIONALHOSTS: ${WEBRTC_ADDITIONAL_HOSTS:-127.0.0.1}
+      MTX_PATHS_CAM01_SOURCE: ${CAM01_RTSP}
+      MTX_PATHS_CAM02_SOURCE: ${CAM02_RTSP}
+      MTX_PATHS_CAM03_SOURCE: ${CAM03_RTSP}
+      MTX_PATHS_CAM04_SOURCE: ${CAM04_RTSP}
+      MTX_PATHS_CAM05_SOURCE: ${CAM05_RTSP}
+      MTX_PATHS_CAM06_SOURCE: ${CAM06_RTSP}
+      MTX_PATHS_CAM07_SOURCE: ${CAM07_RTSP}
+      MTX_PATHS_CAM08_SOURCE: ${CAM08_RTSP}
+      MTX_PATHS_CAM09_SOURCE: ${CAM09_RTSP}
+      MTX_PATHS_CAM10_SOURCE: ${CAM10_RTSP}

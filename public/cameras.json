@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cam01",
+    "name": "Front Gate",
+    "group": "Perimeter",
+    "path": "cam01"
+  },
+  {
+    "id": "cam02",
+    "name": "Driveway",
+    "group": "Perimeter",
+    "path": "cam02"
+  },
+  {
+    "id": "cam03",
+    "name": "Loading Bay",
+    "group": "Operations",
+    "path": "cam03"
+  },
+  {
+    "id": "cam04",
+    "name": "Reception",
+    "group": "Interior",
+    "path": "cam04"
+  },
+  {
+    "id": "cam05",
+    "name": "Warehouse A",
+    "group": "Operations",
+    "path": "cam05"
+  },
+  {
+    "id": "cam06",
+    "name": "Warehouse B",
+    "group": "Operations",
+    "path": "cam06"
+  },
+  {
+    "id": "cam07",
+    "name": "Side Entrance",
+    "group": "Perimeter",
+    "path": "cam07"
+  },
+  {
+    "id": "cam08",
+    "name": "Parking Lot",
+    "group": "Perimeter",
+    "path": "cam08"
+  },
+  {
+    "id": "cam09",
+    "name": "Server Room",
+    "group": "Interior",
+    "path": "cam09"
+  },
+  {
+    "id": "cam10",
+    "name": "Back Exit",
+    "group": "Perimeter",
+    "path": "cam10"
+  }
+]

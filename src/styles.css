@@ -1,0 +1,300 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 110, 64, 0.22), transparent 22%),
+    radial-gradient(circle at right 20%, rgba(36, 130, 255, 0.2), transparent 24%),
+    linear-gradient(180deg, #0b111f 0%, #070b14 100%);
+  color: #f3f5f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.status-toggle {
+  border-radius: 14px;
+  border: 1px solid rgba(105, 176, 255, 0.32);
+  background: linear-gradient(180deg, rgba(39, 73, 125, 0.42), rgba(13, 24, 44, 0.72));
+  color: #e8f3ff;
+  padding: 0.8rem 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.status-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(105, 176, 255, 0.56);
+  background: linear-gradient(180deg, rgba(50, 92, 158, 0.5), rgba(14, 26, 46, 0.82));
+}
+
+.status-toggle:focus-visible {
+  outline: 2px solid #69b0ff;
+  outline-offset: 3px;
+}
+
+.app-shell {
+  width: min(1600px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 2rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2.4fr) minmax(320px, 1fr);
+  align-items: stretch;
+  margin-bottom: 1.25rem;
+}
+
+.hero__eyebrow,
+.panel-heading__eyebrow,
+.camera-card__eyebrow,
+.status-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8ea0c1;
+}
+
+.hero h1,
+.panel-heading h2,
+.camera-card h3 {
+  margin: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3vw, 3.4rem);
+  line-height: 0.95;
+}
+
+.hero__copy {
+  max-width: 62ch;
+  color: #c6cfda;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.hero__status,
+.workspace__focus,
+.workspace__grid {
+  border: 1px solid rgba(153, 173, 201, 0.18);
+  background: rgba(11, 17, 31, 0.72);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+}
+
+.hero__status {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.hero__status strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 197, 92, 0.25);
+  background: rgba(255, 197, 92, 0.08);
+  color: #ffe7ab;
+}
+
+.workspace {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(360px, 1.2fr) minmax(0, 1.8fr);
+}
+
+.workspace__focus,
+.workspace__grid {
+  padding: 1rem;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.panel-heading__note {
+  max-width: 30ch;
+  margin: 0;
+  color: #9fb0c9;
+  text-align: right;
+}
+
+.camera-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.camera-grid__item {
+  position: relative;
+}
+
+.camera-grid__overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.camera-grid__overlay:focus-visible {
+  outline: 2px solid #69b0ff;
+  outline-offset: 4px;
+  border-radius: 22px;
+}
+
+.camera-card {
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(130, 150, 184, 0.16);
+  background: rgba(15, 23, 42, 0.8);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.camera-grid__item:hover .camera-card,
+.camera-card--active {
+  transform: translateY(-2px);
+  border-color: rgba(105, 176, 255, 0.42);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26);
+}
+
+.camera-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem 0.8rem;
+}
+
+.camera-card__header h3 {
+  font-size: 1rem;
+}
+
+.camera-card__badge {
+  align-self: flex-start;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(105, 176, 255, 0.16);
+  color: #d4ebff;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.camera-card__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(22, 34, 58, 0.96), rgba(5, 10, 18, 0.98)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+}
+
+.camera-card__iframe,
+.camera-card__loading,
+.camera-card__empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.camera-card__iframe {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.camera-card__iframe.is-loaded {
+  opacity: 1;
+}
+
+.camera-card__loading,
+.camera-card__empty {
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  color: #b4c3da;
+}
+
+.camera-card__empty strong {
+  color: #f4f7fa;
+}
+
+@media (max-width: 1180px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+  }
+
+  .panel-heading__note {
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 1rem, 100%);
+    padding-top: 0.75rem;
+  }
+
+  .camera-grid {
+    grid-template-columns: 1fr;
+  }
+}
